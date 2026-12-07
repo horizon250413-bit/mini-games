@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="НЕ СКУЧНО — коллекция мини-игр на любой случай. Реакция, память, аркады и антистресс в одном месте.">
+  <meta name="theme-color" content="#f4efe5">
+  <title>НЕ СКУЧНО! — маленькие игры для больших перерывов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="НЕ СКУЧНО — на главную">
+      <span class="brand-badge">не</span>
+      <span>скучно<sup>!</sup></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="active" href="#games">Игры</a>
+      <a href="#daily">Игра дня</a>
+      <a href="#manifesto">Зачем это</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="streak-pill" id="streakPill" title="Дней подряд с играми">
+        <span aria-hidden="true">🔥</span>
+        <strong id="streakCount">1</strong>
+        <span id="streakLabel">день</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Выключить звук" aria-pressed="true">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3l4 3v-11l-4 3H4Z" fill="currentColor"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3l4 3v-11l-4 3H4Z" fill="currentColor"/><path d="m15 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="profile-btn" id="statsBtn" type="button" aria-label="Мои успехи">
+        <span class="profile-avatar" aria-hidden="true">😎</span>
+        <span class="profile-copy">Уровень <b id="levelValue">1</b></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> личный антидот от скуки</p>
+        <h1 id="heroTitle">Скучно?<br><span class="highlight">Сейчас</span><br>починим<span class="ink-dot">.</span></h1>
+        <p class="hero-lead">Пятнадцать маленьких игр, чтобы убить пять минут или незаметно потерять весь вечер. Без регистрации, установки и серьёзных причин.</p>
+        <div class="hero-actions">
+          <button class="btn btn-dark btn-lg" id="luckyBtn" type="button">
+            <span class="dice" aria-hidden="true">🎲</span>
+            Мне повезёт
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+          <a class="btn btn-ghost" href="#games">Выбрать самому</a>
+        </div>
+        <ul class="hero-stats" aria-label="Коротко о портале">
+          <li><strong id="heroGameCount">15</strong><span>мини-игр</span></li>
+          <li><strong>0</strong><span>загрузок</span></li>
+          <li><strong id="heroRecordCount">0</strong><span>рекордов</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <span class="doodle doodle-star" aria-hidden="true">✳</span>
+        <span class="doodle doodle-squiggle" aria-hidden="true">〰</span>
+        <span class="doodle doodle-arrow" aria-hidden="true">↝</span>
+
+        <article class="daily-ticket" id="daily" aria-labelledby="dailyTitle">
+          <div class="ticket-top">
+            <span>ADMIT ONE</span>
+            <span id="ticketNumber">№ 001</span>
+          </div>
+          <div class="ticket-perforation" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="ticket-content">
+            <p class="ticket-kicker">Игра дня</p>
+            <div class="ticket-emoji" id="dailyEmoji" aria-hidden="true">🐍</div>
+            <h2 id="dailyTitle">Змейка</h2>
+            <p id="dailyDesc">Собирай яблоки, расти и не кусай себя за хвост.</p>
+            <button class="ticket-btn" id="dailyBtn" type="button">Принять вызов <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="ticket-footer">
+            <span>СКУКА НЕ ПРОЙДЁТ</span>
+            <span id="ticketDate">07.12</span>
+          </div>
+          <span class="ticket-stamp" aria-hidden="true">100%<br>веселья</span>
+        </article>
+
+        <div class="floating-note" aria-hidden="true">
+          <span>0%</span>
+          <small>скуки<br>внутри</small>
+        </div>
+        <span class="hero-caption" aria-hidden="true">↑ билет в хорошее настроение</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>не дай скуке шанса</span><b>✦</b>
+        <span>играй прямо сейчас</span><b>✦</b>
+        <span>15 мини-игр</span><b>✦</b>
+        <span>твои рекорды</span><b>✦</b>
+        <span>ни одной скучной минуты</span><b>✦</b>
+        <span>не дай скуке шанса</span><b>✦</b>
+        <span>играй прямо сейчас</span><b>✦</b>
+        <span>15 мини-игр</span><b>✦</b>
+        <span>твои рекорды</span><b>✦</b>
+        <span>ни одной скучной минуты</span><b>✦</b>
+      </div>
+    </div>
+
+    <section class="games-section" id="games" aria-labelledby="gamesTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">выбирай настроение</p>
+          <h2 id="gamesTitle">Чем займёмся?</h2>
+        </div>
+        <div class="section-actions">
+          <span class="games-counter" id="filterCount">15 игр</span>
+          <button class="btn btn-small btn-dark" id="shuffleBtn" type="button">
+            <span aria-hidden="true">🎲</span> Случайная
+          </button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Категории игр"></div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Здесь пока ни одной игры. <button type="button" id="resetFilter">Показать все</button></p>
+    </section>
+
+    <section class="manifesto-section" id="manifesto" aria-labelledby="manifestoTitle">
+      <div class="manifesto">
+        <span class="manifesto-star star-one" aria-hidden="true">✳</span>
+        <span class="manifesto-star star-two" aria-hidden="true">✳</span>
+        <div class="manifesto-copy">
+          <p class="section-kicker light">маленький манифест</p>
+          <h2 id="manifestoTitle">Скука — не приговор.<br>Это просто <em>незапущенная игра.</em></h2>
+          <p>Здесь не нужно быть продуктивным, ставить цели и становиться лучшей версией себя. Достаточно кликнуть, поймать крота или лопнуть пузырёк. Иногда лучший план на вечер — никакого плана.</p>
+          <button class="btn btn-lime" id="manifestoBtn" type="button">Убить скуку <span class="btn-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="manifesto-facts">
+          <div class="fact-card"><span class="fact-emoji" aria-hidden="true">🧠</span><div><strong>Для мозгов</strong><p>7 игр на подумать</p></div></div>
+          <div class="fact-card"><span class="fact-emoji" aria-hidden="true">⚡</span><div><strong>На скорость</strong><p>Проверь реакцию</p></div></div>
+          <div class="fact-card"><span class="fact-emoji" aria-hidden="true">🫧</span><div><strong>Без давления</strong><p>Лопай и отдыхай</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-badge">не</span><span>скучно<sup>!</sup></span>
+    </a>
+    <p>Сделано, чтобы тебе было нескучно. <span class="footer-heart">♡</span></p>
+    <p class="footer-note">Рекорды хранятся в этом браузере.</p>
+  </footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-game></div>
+    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <header class="game-modal-head" id="gameModalHead">
+        <div class="modal-heading">
+          <span class="modal-emoji" id="modalEmoji" aria-hidden="true">🎲</span>
+          <div>
+            <p class="modal-kicker" id="modalKicker">мини-игра</p>
+            <h2 id="modalTitle">Игра</h2>
+          </div>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть игру">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="game-modal-body" id="gameMount"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="statsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-stats></div>
+    <section class="stats-panel" role="dialog" aria-modal="true" aria-labelledby="statsTitle" tabindex="-1">
+      <header class="stats-head">
+        <div>
+          <p class="modal-kicker">твоя коллекция</p>
+          <h2 id="statsTitle">Успехи и рекорды</h2>
+        </div>
+        <button class="modal-close" id="statsClose" type="button" aria-label="Закрыть окно успехов">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="stats-body" id="statsBody"></div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <noscript>Чтобы играть, включи JavaScript — без него здесь действительно скучно.</noscript>
+
+  <script defer src="data.js"></script>
+  <script defer src="games-arcade.js"></script>
+  <script defer src="games-puzzle.js"></script>
+  <script defer src="games-puzzle2.js"></script>
+  <script defer src="games-calm.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

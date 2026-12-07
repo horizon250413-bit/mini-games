@@ -1,0 +1,11 @@
+# Служебные артефакты MultiTool (скриншоты встроенного браузера и прочее)
+.multitool/
+
+# Системные файлы
+Thumbs.db
+Desktop.ini
+
+# Редакторы и ОС
+.vscode/
+.idea/
+.DS_Store
